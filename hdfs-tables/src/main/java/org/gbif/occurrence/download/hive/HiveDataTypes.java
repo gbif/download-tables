@@ -125,6 +125,7 @@ public final class HiveDataTypes {
           DwcTerm.projectID,
           DwcTerm.higherGeography,
           DwcTerm.georeferencedBy,
+          GbifTerm.marineRegion,
           DwcTerm.associatedSequences,
           GbifTerm.lithostratigraphy,
           GbifTerm.biostratigraphy,
