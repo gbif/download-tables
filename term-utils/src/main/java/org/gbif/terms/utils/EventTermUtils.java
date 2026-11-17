@@ -61,6 +61,7 @@ public class EventTermUtils {
                   DwcTerm.maximumDistanceAboveSurfaceInMeters,
                   DwcTerm.minimumDistanceAboveSurfaceInMeters,
                   GbifTerm.distanceFromCentroidInMeters,
+                  GbifTerm.marineRegion,
                   GbifTerm.depth,
                   GbifTerm.depthAccuracy,
                   GbifTerm.hasCoordinate,

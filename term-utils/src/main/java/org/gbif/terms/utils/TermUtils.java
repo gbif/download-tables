@@ -253,6 +253,7 @@ public class TermUtils {
       GbifTerm.elevation,
       GbifTerm.elevationAccuracy,
       GbifTerm.distanceFromCentroidInMeters,
+      GbifTerm.marineRegion,
       GbifTerm.depth,
       GbifTerm.depthAccuracy,
       GadmTerm.level0Gid,
