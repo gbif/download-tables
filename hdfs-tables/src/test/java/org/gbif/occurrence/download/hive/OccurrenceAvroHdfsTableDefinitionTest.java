@@ -45,6 +45,7 @@ public class OccurrenceAvroHdfsTableDefinitionTest {
       avroSchema,
       GbifInternalTerm.dnaClassificationDetails,
       values -> values.getType() == Schema.Type.MAP && isString(values.getValueType()));
+    assertAvroArrayStringField(avroSchema, GbifInternalTerm.dnaChecklistKey);
   }
 
   private void assertAvroArrayStringField(Schema schema, Term term) {

@@ -130,6 +130,7 @@ public final class HiveDataTypes {
           GbifTerm.biostratigraphy,
           GbifTerm.dnaSequenceID,
           GbifTerm.checklistKey,
+          GbifInternalTerm.dnaChecklistKey,
           EcoTerm.verbatimSiteNames,
           EcoTerm.verbatimSiteDescriptions,
           EcoTerm.targetHabitatScope,

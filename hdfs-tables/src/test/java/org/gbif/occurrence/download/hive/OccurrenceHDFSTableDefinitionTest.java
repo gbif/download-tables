@@ -48,6 +48,7 @@ public class OccurrenceHDFSTableDefinitionTest {
     assertTermDataType(GbifInternalTerm.dnaTaxonomicStatuses, HiveDataTypes.TYPE_MAP_STRUCT);
     assertTermDataType(GbifInternalTerm.dnaTaxonomicIssues, HiveDataTypes.TYPE_MAP_OF_ARRAY_STRUCT);
     assertTermDataType(GbifInternalTerm.dnaClassificationDetails, HiveDataTypes.TYPE_MAP_OF_MAP_STRUCT);
+    assertTermDataType(GbifInternalTerm.dnaChecklistKey, HiveDataTypes.TYPE_ARRAY_STRING);
   }
 
   private void assertContainsTerm(Term term) {
