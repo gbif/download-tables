@@ -15,12 +15,17 @@ package org.gbif.occurrence.download.hive;
 
 import org.gbif.dwc.terms.DcTerm;
 import org.gbif.dwc.terms.DwcTerm;
+import org.gbif.dwc.terms.GbifInternalTerm;
 import org.gbif.dwc.terms.GbifTerm;
 import org.gbif.dwc.terms.ObisTerm;
 import org.gbif.dwc.terms.Term;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
+import org.apache.commons.lang3.tuple.Pair;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -40,6 +45,35 @@ public class DownloadTermsTest {
         EventDownloadTerms.DOWNLOAD_VERBATIM_TERMS.contains(DwcTerm.measurementType));
     Assertions.assertFalse(
         EventDownloadTerms.DOWNLOAD_VERBATIM_TERMS.contains(ObisTerm.measurementTypeID));
+  }
+
+  @Test
+  public void dnaTaxonTermsNotInDownloadsTest() {
+    List<Term> dnaTaxonTerms =
+        List.of(
+            GbifInternalTerm.dnaClassifications,
+            GbifInternalTerm.dnaTaxonomicStatuses,
+            GbifInternalTerm.dnaTaxonomicIssues,
+            GbifInternalTerm.dnaClassificationDetails,
+            GbifInternalTerm.dnaChecklistKey);
+
+    Map<String, Collection<Term>> downloadTerms =
+        Map.of(
+            "DOWNLOAD_INTERPRETED_TERMS", DownloadTerms.DOWNLOAD_INTERPRETED_TERMS,
+            "DOWNLOAD_INTERPRETED_TERMS_WITH_GBIFID", DownloadTerms.DOWNLOAD_INTERPRETED_TERMS_WITH_GBIFID,
+            "DOWNLOAD_VERBATIM_TERMS", DownloadTerms.DOWNLOAD_VERBATIM_TERMS,
+            "DOWNLOAD_MULTIMEDIA_TERMS", DownloadTerms.DOWNLOAD_MULTIMEDIA_TERMS,
+            "SIMPLE_WITH_VERBATIM_DOWNLOAD_TERMS", toTerms(DownloadTerms.SIMPLE_WITH_VERBATIM_DOWNLOAD_TERMS),
+            "SPECIES_LIST_DOWNLOAD_TERMS", toTerms(DownloadTerms.SPECIES_LIST_DOWNLOAD_TERMS),
+            "INTERNAL_DOWNLOAD_TERMS", DownloadTerms.INTERNAL_DOWNLOAD_TERMS,
+            "INTERNAL_SEARCH_TERMS", DownloadTerms.INTERNAL_SEARCH_TERMS);
+
+    downloadTerms.forEach(
+        (name, terms) ->
+            dnaTaxonTerms.forEach(
+                dnaTerm ->
+                    Assertions.assertFalse(
+                        terms.contains(dnaTerm), dnaTerm.simpleName() + " found in " + name)));
   }
 
   @Test
@@ -77,6 +111,10 @@ public class DownloadTermsTest {
         GbifTerm.depth,
         GbifTerm.issue,
         DwcTerm.projectID);
+  }
+
+  private static Collection<Term> toTerms(Collection<Pair<DownloadTerms.Group, Term>> termPairs) {
+    return termPairs.stream().map(Pair::getRight).collect(Collectors.toList());
   }
 
   private static void assertInOrder(List<Term> actual, Term... expectedOrder) {
