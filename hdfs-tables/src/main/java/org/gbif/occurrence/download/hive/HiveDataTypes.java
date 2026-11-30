@@ -126,6 +126,7 @@ public final class HiveDataTypes {
           DwcTerm.higherGeography,
           DwcTerm.georeferencedBy,
           GbifTerm.marineRegion,
+          GbifTerm.kbaSiteId,
           DwcTerm.associatedSequences,
           GbifTerm.lithostratigraphy,
           GbifTerm.biostratigraphy,
