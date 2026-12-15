@@ -94,6 +94,17 @@ public class XmlToAvscGeneratorMojo extends AbstractMojo {
     this.namespace = namespace;
   }
 
+  /**
+   * The namespace of an extension: the first folder of its definition, after rs.gbif.org's extension
+   * or core folder, e.g. {@code gbif} for {@code http://rs.gbif.org/extension/gbif/1.0/multimedia.xml}
+   * or an extension still in the sandbox, {@code https://rs.gbif.org/sandbox/extension/gbif/1.0/...}.
+   */
+  static String extensionNamespace(URL url) {
+    return url.toString()
+        .replaceAll("https?://rs.gbif.org/(sandbox/)?(extension|core)/", "")
+        .split("/")[0];
+  }
+
   private void convertAndWrite(String name, URL url, Path path) throws Exception {
     // Read extension
     ThesaurusHandlingRule thr = new ThesaurusHandlingRule(new EmptyVocabulariesManager());
@@ -133,11 +144,8 @@ public class XmlToAvscGeneratorMojo extends AbstractMojo {
       fields.add(createField(("v_" + fName).replaceAll("__+", "_"), ep.getQualname()));
     }
 
-    String[] extraNamespace =
-        url.toString().replaceAll("https?://rs.gbif.org/(extension|core)/", "").split("/");
-
     String doc = "Avro Schema of Hive Table for " + name;
-    String fullNamespace = namespace + "." + extraNamespace[0];
+    String fullNamespace = namespace + "." + extensionNamespace(url);
     String schema = Schema.createRecord(name, doc, fullNamespace, false, fields).toString(true);
 
     // Add comment

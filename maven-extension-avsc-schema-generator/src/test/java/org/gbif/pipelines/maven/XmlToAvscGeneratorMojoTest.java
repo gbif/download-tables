@@ -13,6 +13,7 @@
  */
 package org.gbif.pipelines.maven;
 
+import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -45,5 +46,30 @@ public class XmlToAvscGeneratorMojoTest {
     Assert.assertEquals("org.gbif.pipelines.io.avro.gbif", schema.getNamespace());
     Assert.assertEquals(248, schema.getFields().size());
     Assert.assertNotNull(schema.getField("v_16srecover"));
+
+    // an extension still in the sandbox
+    Schema phylogenetic =
+        new Schema.Parser()
+            .parse(Paths.get(path, "phylogenetic-material-citation-table.avsc").toFile());
+    Assert.assertEquals("org.gbif.pipelines.io.avro.gbif", phylogenetic.getNamespace());
+    Assert.assertNotNull(phylogenetic.getField("phylogenetictreetipid"));
+  }
+
+  @Test
+  public void extensionNamespaceTest() throws Exception {
+    Assert.assertEquals(
+        "gbif",
+        XmlToAvscGeneratorMojo.extensionNamespace(
+            new URL("http://rs.gbif.org/extension/gbif/1.0/multimedia.xml")));
+    Assert.assertEquals(
+        "ggbn",
+        XmlToAvscGeneratorMojo.extensionNamespace(
+            new URL("https://rs.gbif.org/extension/ggbn/amplification.xml")));
+    // not "https:", an invalid Avro namespace
+    Assert.assertEquals(
+        "gbif",
+        XmlToAvscGeneratorMojo.extensionNamespace(
+            new URL(
+                "https://rs.gbif.org/sandbox/extension/gbif/1.0/phylogenetic_material_citation_2026-10-07.xml")));
   }
 }
