@@ -69,9 +69,9 @@
 
     <!-- GBIF -->
     <dwca-io.version>3.0.1</dwca-io.version>
-    <dwc-api.version>2.1.17-SNAPSHOT</dwc-api.version>
-    <gbif-api.version>2.4.32-SNAPSHOT</gbif-api.version>
-    <gbif-predicates.version>2.2.9-SNAPSHOT</gbif-predicates.version>
+    <dwc-api.version>2.1.17</dwc-api.version>
+    <gbif-api.version>2.4.32</gbif-api.version>
+    <gbif-predicates.version>2.2.9</gbif-predicates.version>
 
     <!-- Maven plugins -->
     <maven-plugin-api.version>3.8.6</maven-plugin-api.version>
